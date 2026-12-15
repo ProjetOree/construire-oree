@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="robots"
+      content="noindex, nofollow, noarchive, nosnippet, noimageindex"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1b2e25" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';"
+    />
+    <title>Orée — Qui a fait cet oiseau ?</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./presentation.css" />
+  </head>
+  <body>
+    <div id="shell">
+      <header>
+        <button class="brand" id="home" aria-label="Orée, revenir au début">
+          <svg
+            aria-hidden="true"
+            width="200"
+            height="200"
+            viewBox="0 0 200 200"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect width="200" height="200" rx="44" fill="#F4ECE0" />
+            <path
+              d="M100 27 C 134 25 160 44 169 78 C 175 100 174 122 168 140 C 159 164 132 174 102 173 C 74 172 45 169 33 141 C 24 121 25 95 31 75 C 39 44 66 29 100 27 Z"
+              fill="#1B2E25"
+            />
+            <path
+              d="M100 66 C 126 65 144 84 144 108 C 144 134 126 146 100 147 C 74 148 56 134 56 108 C 56 84 74 67 100 66 Z"
+              fill="#F4ECE0"
+            />
+            <circle cx="100" cy="66" r="10" fill="#E0A458" /></svg
+          ><span>Orée</span>
+        </button>
+        <nav class="links" aria-label="Outils de présentation">
+          <button id="contents">Scènes</button
+          ><button id="about">À propos</button
+          ><button
+            id="full"
+            class="screen"
+            aria-label="Plein écran"
+            title="Plein écran (F)"
+          >
+            ⛶
+          </button>
+        </nav>
+      </header>
+      <main id="stage">
+        <section
+          class="frame hero here"
+          data-label="Qui a fait cet oiseau ?"
+          data-next="Rencontrer Marc"
+        >
+          <div class="copy">
+            <div class="label">Une première vente avec Orée</div>
+            <h1>Qui a fait<br /><em>cet oiseau ?</em></h1>
+            <p>
+              Marc en a offert une dizaine.<br />Il n’en a encore jamais vendu.
+            </p>
+            <p style="font-size: 0.77em; max-width: 37ch" class="sub">
+              Imaginons comment une place de marché pour l’art et l’artisanat
+              pourrait changer la suite de son histoire.
+            </p>
+          </div>
+          <figure
+            class="art ll"
+            role="img"
+            aria-label="Un oiseau en bois sculpté sur un rebord de fenêtre, dans la lumière du matin."
+          ></figure>
+        </section>
+        <section
+          class="frame snow portrait"
+          data-label="Marc, le créateur"
+          data-next="Écouter Camille"
+        >
+          <figure
+            class="art sheet2"
+            role="img"
+            aria-label="Marc en tablier, un petit oiseau sculpté au creux des mains."
+          ></figure>
+          <div class="copy">
+            <div class="label">Marc · Le créateur</div>
+            <h2>« Je lui ai dit que je lui en <em>offrirais un.</em> »</h2>
+            <p>
+              Le soir, Marc sculpte des oiseaux dans des chutes de poirier.
+              Hier, un collègue lui a demandé combien il en voulait.
+            </p>
+            <p>
+              « J’ai pas su quoi lui dire. J’aurais bien aimé en vendre un. Mais
+              me présenter comme artiste, ouvrir une boutique, faire les
+              factures… »
+            </p>
+            <p class="sub lined">
+              Sur son établi, il en reste un dont il est particulièrement fier.
+            </p>
+          </div>
+        </section>
+        <section
+          class="frame night"
+          data-label="Camille, l’Éclaireuse"
+          data-next="Découvrir son choix"
+          id="camille"
+        >
+          <div class="copy tight">
+            <div class="label">Camille · L’Éclaireuse</div>
+            <h2>À sa place, <em>tu lui dis quoi ?</em></h2>
+            <p>
+              Camille a vu l’oiseau chez une amie. Elle passe à l’atelier de
+              Marc et le regarde travailler.
+            </p>
+            <div class="option-group" id="cam" aria-label="Les mots de Camille">
+              <div class="options">
+                <button data-pick="0">
+                  <span class="k">A</span>« Tu devrais les vendre ! »</button
+                ><button data-pick="1">
+                  <span class="k">B</span>« Tu veux que je te présente quelqu’un
+                  qui pourrait s’occuper de la vente avec toi ? »
+                </button>
+              </div>
+              <div class="reply" aria-live="polite">
+                Choisis une phrase pour découvrir la réponse de Marc.
+              </div>
+            </div>
+          </div>
+          <figure
+            class="art ur inset"
+            role="img"
+            aria-label="Les mains de Marc poncent patiemment l’oiseau au-dessus de l’établi."
+          ></figure>
+        </section>
+        <section
+          class="frame"
+          data-label="La part de Marc"
+          data-next="Suivre Julien"
+          id="prix"
+        >
+          <figure
+            class="art"
+            role="img"
+            aria-label="La pièce choisie, un petit troglodyte de poirier. Une veine sombre traverse son poitrail."
+          ></figure>
+          <div class="copy tight">
+            <div class="label">L’original · Bois de poirier</div>
+            <h2>« D’accord. <em>Un seul,</em> pour essayer. »</h2>
+            <p>
+              Camille présente Marc à l’équipe d’Orée. Il fixe le prix, valide
+              le texte et les photos, puis expédie l’oiseau s’il se vend.
+            </p>
+            <p class="sub">
+              Orée l’aiderait à présenter sa pièce et prendrait en charge le
+              paiement, la préparation de la facture et le suivi de la commande.
+            </p>
+            <div class="amounts">
+              <div>
+                <small>Prix choisi par Marc</small><strong>85 €</strong>
+              </div>
+              <div><small>Frais avant la vente</small><strong>0 €</strong></div>
+            </div>
+            <button class="linkbtn" id="breakdown">
+              Combien reviendrait à Marc ? <span>↗</span>
+            </button>
+            <p class="explain">
+              Exemple fictif, hors livraison. L’objectif est de ne prélever une
+              commission qu’en cas de vente. Son montant reste à définir.
+            </p>
+          </div>
+        </section>
+        <section
+          class="frame night"
+          data-label="Julien, l’Écho"
+          data-next="Passer chez Claire"
+        >
+          <div class="copy">
+            <div class="label">Julien · L’Écho</div>
+            <h2>« Je croyais qu’il lui avait peint <em>une écharpe.</em> »</h2>
+            <blockquote>
+              « Regardez sous le bec. Cette ligne brune, c’est le fil du bois.
+              Marc a tourné le morceau dans ses mains jusqu’à ce qu’elle tombe
+              pile à cet endroit. »
+            </blockquote>
+            <p class="sub lined">
+              Julien a choisi l’oiseau pour sa lettre du dimanche. Il prévient
+              ses lecteurs que si l’un d’eux achète la pièce, Orée pourrait
+              partager sa commission avec lui et Camille.
+            </p>
+          </div>
+          <figure
+            class="art sheet2 ur"
+            role="img"
+            aria-label="Vue rapprochée du veinage naturel du bois autour du cou de l’oiseau."
+          ></figure>
+        </section>
+        <section
+          class="frame snow"
+          data-label="Claire, l’acheteuse"
+          data-next="Ouvrir le cadeau"
+          id="claire"
+        >
+          <figure
+            class="art lr inset"
+            role="img"
+            aria-label="L’oiseau, calé dans du papier de soie au fond d’une boîte en carton."
+          ></figure>
+          <div class="copy tight">
+            <div class="label">Claire · L’acheteuse</div>
+            <h2>« Ça plairait <em>à papa.</em> »</h2>
+            <p>
+              Son père compte les oiseaux à la fenêtre chaque matin. En lisant
+              la lettre de Julien, Claire pense à son anniversaire.
+            </p>
+            <div
+              class="option-group"
+              id="buyer"
+              aria-label="Questions de Claire"
+            >
+              <div class="options">
+                <button data-pick="0">
+                  <span class="k">A</span>C’est bien celui de la photo ?</button
+                ><button data-pick="1">
+                  <span class="k">B</span>Combien vais-je payer en tout ?</button
+                ><button data-pick="2">
+                  <span class="k">C</span>Et si le bec arrive cassé ?
+                </button>
+              </div>
+              <div class="reply" aria-live="polite">
+                Avant de commander, qu’est-ce que tu voudrais vérifier à sa
+                place ?
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="frame"
+          data-label="La première vente"
+          data-next="Voir les coulisses"
+        >
+          <div class="copy">
+            <div class="label">Le jour de l’anniversaire</div>
+            <h2>« Qui a fait <em>cet oiseau ?</em> »</h2>
+            <p>
+              Claire a acheté l’oiseau. En ouvrant la boîte, son père lui pose
+              la question. Elle lui parle de Marc et de l’écharpe qu’il a
+              trouvée dans le bois.
+            </p>
+            <p class="lined">
+              À l’atelier, Marc raconte sa première vente à Camille.
+            </p>
+            <blockquote>
+              « C’est la première fois que quelqu’un que je ne connais pas
+              achète un truc que j’ai fait. »
+            </blockquote>
+          </div>
+          <figure
+            class="art sheet2 ll"
+            role="img"
+            aria-label="Claire dépose l’oiseau en bois dans les mains de son père, près de la fenêtre."
+          ></figure>
+        </section>
+        <section
+          class="frame night diptych"
+          data-label="Deux acheteurs, un oiseau"
+          data-next="Choisir un chantier"
+          id="incident"
+        >
+          <div class="copy">
+            <div class="label">Retour au dimanche · 10 h 07</div>
+            <h2>Deux acheteurs.<br /><em>Un seul oiseau.</em></h2>
+            <p>
+              Revenons une minute avant la vente. Claire commence à payer. Au
+              même instant, une autre personne choisit la même pièce.
+            </p>
+            <p class="sub">
+              Marc est à l’atelier, son téléphone est éteint. Comment lui éviter
+              d’avoir à annoncer lui-même une mauvaise nouvelle ?
+            </p>
+          </div>
+          <div class="copy">
+            <h3>Quand faut-il bloquer la pièce ?</h3>
+            <div
+              id="hold"
+              class="option-group"
+              aria-label="Réserver une œuvre unique"
+            >
+              <div class="options">
+                <button data-pick="0">
+                  <span class="k">A</span>Dès la mise au panier</button
+                ><button data-pick="1">
+                  <span class="k">B</span>Au début du paiement</button
+                ><button data-pick="2">
+                  <span class="k">C</span>Quand le paiement est confirmé
+                </button>
+              </div>
+              <div class="reply" aria-live="polite">
+                Choisis un moment et regarde qui pourrait en subir les
+                conséquences.
+              </div>
+            </div>
+            <p class="explain lined">
+              C’est l’une des décisions que les Bâtisseurs d’Orée pourraient
+              prendre ensemble.
+            </p>
+          </div>
+        </section>
+        <section
+          class="frame snow diptych choices"
+          id="brief"
+          data-label="Un premier chantier ensemble"
+          data-next="Retrouver Jérémy"
+        >
+          <div class="copy">
+            <div class="label">L’atelier des Bâtisseurs</div>
+            <h2>Quelle partie <em>te parle ?</em></h2>
+            <p class="sub">
+              On peut commencer à deux, en 30 minutes, avec cette histoire et
+              une feuille de papier.
+            </p>
+            <div
+              class="options"
+              id="roles"
+              aria-label="Choix d’un premier chantier"
+            >
+              <button data-role="0">
+                <span class="k">01</span>Accueillir Marc sans le brusquer
+              </button>
+              <button data-role="1">
+                <span class="k">02</span>Éviter une double vente
+              </button>
+              <button data-role="2">
+                <span class="k">03</span>Expliquer ce que touche chacun
+              </button>
+              <button data-role="3">
+                <span class="k">04</span>Aider Claire si la pièce arrive cassée
+              </button>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="job" id="job" aria-live="polite"></div>
+            <div class="onlylive tryit">
+              <button id="tryit" class="forward">
+                Commencer ensemble <span class="arrow">→</span></button
+              ><button id="ready" class="linkbtn">
+                Préparer un message à Jérémy
+              </button>
+            </div>
+            <p class="printaddition explain lined" style="display: none">
+              Premier essai. La connexion de Claire se coupe après le clic sur
+              « Payer ». Qu’affiche-t-on à l’autre personne ?
+            </p>
+          </div>
+        </section>
+        <section
+          class="frame night"
+          id="fin"
+          data-label="Ce qui existe aujourd’hui"
+          data-next="Revoir le début"
+        >
+          <div class="copy tight">
+            <div class="label">Jérémy · Fondateur d’Orée</div>
+            <h2>« C’est là que <em>j’en suis.</em> »</h2>
+            <p>
+              J’aimerais qu’une personne comme Marc puisse tenter une première
+              vente sans avoir à tout faire seule. Et pour construire Orée, moi
+              aussi, j’ai besoin d’autres personnes.
+            </p>
+            <p class="sub">
+              Le journal existe. La boutique reste à construire. À terme,
+              j’aimerais qu’une coopérative donne une voix à celles et ceux qui
+              la font vivre.
+            </p>
+            <blockquote class="lined">
+              « Quel bout de cette histoire aimerais-tu qu’on rende possible
+              ensemble ? »
+            </blockquote>
+            <button class="linkbtn" id="returnjob">
+              Revenir au chantier choisi <span>←</span>
+            </button>
+          </div>
+          <figure
+            class="art sheet2 lr"
+            role="img"
+            aria-label="Un bloc de bois attend sur l’établi de Marc dans le soleil du matin."
+          ></figure>
+        </section>
+      </main>
+      <footer>
+        <div class="meta">
+          <span class="num" id="counter" aria-live="polite">01 / 10</span
+          ><span class="track"><span id="bar"></span></span
+          ><span class="info">Scénario fictif · Orée en conception</span>
+        </div>
+        <div class="steps">
+          <button
+            class="back"
+            id="prev"
+            title="Scène précédente (←)"
+            aria-label="Scène précédente"
+          >
+            ←</button
+          ><button class="forward" id="next">
+            <span id="nextText">Rencontrer Marc</span
+            ><span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="modalHeading">
+      <div class="top">
+        <h2 id="modalHeading"></h2>
+        <button class="x" id="dismiss" aria-label="Fermer">×</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <script src="./presentation.js"></script>
+  </body>
+</html>
