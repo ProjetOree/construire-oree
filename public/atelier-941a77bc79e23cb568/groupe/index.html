@@ -19,26 +19,6 @@
     <title>Orée — Qui a fait cet oiseau ?</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="../presentation.css" />
-    <style>
-      @media (max-width: 540px) {
-        .links {
-          gap: 9px;
-          font-size: 13px;
-        }
-        .links .screen {
-          display: none;
-        }
-      }
-      @media (max-width: 355px) {
-        .links {
-          font-size: 12px;
-          gap: 7px;
-        }
-        .brand {
-          font-size: 19px;
-        }
-      }
-    </style>
   </head>
   <body>
     <div id="shell">
@@ -90,8 +70,8 @@
               Marc en a offert une dizaine.<br />Il n’en a encore jamais vendu.
             </p>
             <p style="font-size: 0.77em; max-width: 37ch" class="sub">
-              Imaginons comment une place de marché pour l’art et l’artisanat
-              pourrait changer la suite de son histoire.
+              Imaginons ensemble sa première vente. À plusieurs reprises, ce
+              sera à vous de décider.
             </p>
           </div>
           <figure
@@ -135,29 +115,28 @@
         >
           <div class="copy tight">
             <div class="label">Camille · L’Éclaireuse</div>
-            <h2>À sa place, <em>tu lui dis quoi ?</em></h2>
+            <h2>À sa place, <em>que lui diriez-vous ?</em></h2>
             <p>
-              Camille a vu l’oiseau chez une amie. Elle passe à l’atelier de
-              Marc et le regarde travailler.
+              Camille, son amie, voit Marc hésiter. Elle connaît Orée, un projet
+              de place de marché pour l’art et l’artisanat.
             </p>
             <div class="option-group" id="cam" aria-label="Les mots de Camille">
               <div class="options">
                 <button data-pick="0">
-                  <span class="k">A</span>« Tu devrais les vendre ! »</button
+                  <span class="k">A</span>« Tu veux qu’on en montre un ? »</button
                 ><button data-pick="1">
-                  <span class="k">B</span>« Tu veux que je te présente quelqu’un
-                  qui pourrait s’occuper de la vente avec toi ? »
+                  <span class="k">B</span>« Qu’est-ce qui te ferait hésiter ? »
                 </button>
               </div>
               <div class="reply" aria-live="polite">
-                Choisis une phrase pour découvrir la réponse de Marc.
+                Choisissez une phrase pour découvrir la réponse de Marc.
               </div>
             </div>
           </div>
           <figure
-            class="art ur inset"
+            class="art sheet3 inset"
             role="img"
-            aria-label="Les mains de Marc poncent patiemment l’oiseau au-dessus de l’établi."
+            aria-label="Camille prépare une photo de l’oiseau sur l’établi."
           ></figure>
         </section>
         <section
@@ -175,8 +154,10 @@
             <div class="label">L’original · Bois de poirier</div>
             <h2>« D’accord. <em>Un seul,</em> pour essayer. »</h2>
             <p>
-              Camille présente Marc à l’équipe d’Orée. Il fixe le prix, valide
-              le texte et les photos, puis expédie l’oiseau s’il se vend.
+              <span id="consequence"
+                >Camille présente Marc à l’équipe d’Orée.</span
+              >
+              Marc fixe le prix et prépare le colis quand l’oiseau est vendu.
             </p>
             <p class="sub">
               Orée l’aiderait à présenter sa pièce et prendrait en charge le
@@ -255,8 +236,7 @@
                 </button>
               </div>
               <div class="reply" aria-live="polite">
-                Avant de commander, qu’est-ce que tu voudrais vérifier à sa
-                place ?
+                À sa place, que voudriez-vous savoir avant d’acheter ?
               </div>
             </div>
           </div>
@@ -270,67 +250,63 @@
             <div class="label">Le jour de l’anniversaire</div>
             <h2>« Qui a fait <em>cet oiseau ?</em> »</h2>
             <p>
-              Claire a acheté l’oiseau. En ouvrant la boîte, son père lui pose
-              la question. Elle lui parle de Marc et de l’écharpe qu’il a
-              trouvée dans le bois.
+              Claire lui parle de Marc. Son père passe le doigt sur la veine du
+              bois, sourit et pose l’oiseau à côté de ses jumelles.
             </p>
-            <p class="lined">
-              À l’atelier, Marc raconte sa première vente à Camille.
-            </p>
+            <p class="lined">Le soir, Marc appelle Camille.</p>
             <blockquote>
               « C’est la première fois que quelqu’un que je ne connais pas
               achète un truc que j’ai fait. »
             </blockquote>
           </div>
           <figure
-            class="art sheet2 ll"
+            class="art sheet3 lr"
             role="img"
-            aria-label="Claire dépose l’oiseau en bois dans les mains de son père, près de la fenêtre."
+            aria-label="Le père de Claire observe son oiseau posé près des jumelles."
           ></figure>
         </section>
         <section
           class="frame night diptych"
-          data-label="Deux acheteurs, un oiseau"
-          data-next="Choisir un chantier"
+          data-label="Qui a fait le reste ?"
+          data-next="Essayer ensemble"
           id="incident"
         >
-          <div class="copy">
-            <div class="label">Retour au dimanche · 10 h 07</div>
-            <h2>Deux acheteurs.<br /><em>Un seul oiseau.</em></h2>
+          <div class="copy tight">
+            <div class="label">Les coulisses de la vente</div>
+            <h2>Marc a fait l’oiseau.<br /><em>Qui a fait le reste ?</em></h2>
             <p>
-              Revenons une minute avant la vente. Claire commence à payer. Au
-              même instant, une autre personne choisit la même pièce.
+              Camille a pris le temps de l’écouter. Julien a trouvé les mots.
+              Quelqu’un a aussi préparé la fiche, suivi le paiement et vérifié
+              la livraison.
             </p>
-            <p class="sub">
-              Marc est à l’atelier, son téléphone est éteint. Comment lui éviter
-              d’avoir à annoncer lui-même une mauvaise nouvelle ?
+            <p class="sub lined">
+              Si Marc vend un deuxième oiseau, qui s’occupe de tout ça ? Et
+              comment rémunérer ce travail ?
             </p>
           </div>
-          <div class="copy">
-            <h3>Quand faut-il bloquer la pièce ?</h3>
+          <div class="copy tight">
+            <h3>Où aimeriez-vous intervenir ?</h3>
             <div
               id="hold"
               class="option-group"
-              aria-label="Réserver une œuvre unique"
+              aria-label="Point de départ de l’atelier"
             >
               <div class="options">
                 <button data-pick="0">
-                  <span class="k">A</span>Dès la mise au panier</button
+                  <span class="k">A</span>Avant de publier une photo</button
                 ><button data-pick="1">
-                  <span class="k">B</span>Au début du paiement</button
+                  <span class="k">B</span>Si deux personnes achètent à la fois</button
                 ><button data-pick="2">
-                  <span class="k">C</span>Quand le paiement est confirmé
+                  <span class="k">C</span>Quand il faut répartir les 85 €</button
+                ><button data-pick="3">
+                  <span class="k">D</span>Si l’oiseau arrive cassé
                 </button>
               </div>
               <div class="reply" aria-live="polite">
-                Choisis un moment et regarde qui pourrait en subir les
-                conséquences.
+                Choisissez une situation. La scène suivante vous permettra d’y
+                travailler ensemble.
               </div>
             </div>
-            <p class="explain lined">
-              C’est l’une des décisions que les Bâtisseurs d’Orée pourraient
-              prendre ensemble.
-            </p>
           </div>
         </section>
         <section
@@ -341,10 +317,10 @@
         >
           <div class="copy">
             <div class="label">L’atelier des Bâtisseurs</div>
-            <h2>Quelle partie <em>te parle ?</em></h2>
+            <h2>On écrit <em>la suite ?</em></h2>
             <p class="sub">
-              On peut commencer à deux, en 30 minutes, avec cette histoire et
-              une feuille de papier.
+              Commencez par une phrase. Vous pouvez revenir sur chaque sujet et
+              garder vos propositions.
             </p>
             <div
               class="options"
@@ -388,30 +364,41 @@
         >
           <div class="copy tight">
             <div class="label">Jérémy · Fondateur d’Orée</div>
-            <h2>« C’est là que <em>j’en suis.</em> »</h2>
+            <h2>« À mon tour <em>de demander.</em> »</h2>
             <p>
-              J’aimerais qu’une personne comme Marc puisse tenter une première
-              vente sans avoir à tout faire seule. Et pour construire Orée, moi
-              aussi, j’ai besoin d’autres personnes.
+              J’ai imaginé Orée pour que des gens comme Marc puissent vendre
+              sans tout porter seuls. Aujourd’hui, pour construire Orée, j’ai
+              besoin de vous.
             </p>
             <p class="sub">
-              Le journal existe. La boutique reste à construire. À terme,
-              j’aimerais qu’une coopérative donne une voix à celles et ceux qui
-              la font vivre.
+              Le journal existe. La boutique reste à construire. J’aimerais qu’à
+              terme, celles et ceux qui la font vivre décident ensemble dans une
+              coopérative.
             </p>
             <blockquote class="lined">
-              « Quel bout de cette histoire aimerais-tu qu’on rende possible
-              ensemble ? »
+              « Qu’est-ce qu’on essaie ensemble maintenant ? »
             </blockquote>
             <button class="linkbtn" id="returnjob">
-              Revenir au chantier choisi <span>←</span>
+              Revenir à notre essai
             </button>
           </div>
-          <figure
-            class="art sheet2 lr"
-            role="img"
-            aria-label="Un bloc de bois attend sur l’établi de Marc dans le soleil du matin."
-          ></figure>
+          <div class="invite">
+            <a
+              href="https://construire-oree.litique.net/atelier-941a77bc79e23cb568/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><img
+                src="../passage.png"
+                alt="Code QR vers l’histoire de Marc en solo"
+                width="840"
+                height="840"
+              /><span>Rejouer en solo</span></a
+            >
+            <p class="sub">
+              Scannez ce code ou ouvrez le lien. Vous pourrez choisir une autre
+              suite et m’écrire.
+            </p>
+          </div>
         </section>
       </main>
       <footer>

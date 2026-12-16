@@ -13,6 +13,10 @@ const descriptions = [
   "Une veine brune traverse le cou de l’oiseau comme une écharpe.",
   "Claire dépose l’oiseau dans les mains de son père.",
   "Un nouveau morceau de poirier attend sur l’établi.",
+  "Camille prend en photo l’oiseau posé sur l’établi.",
+  "Marc remet à Claire un petit paquet ficelé à la porte de son atelier.",
+  "Une carte ornée d’un oiseau repose près de son enveloppe.",
+  "Le père de Claire regarde l’oiseau en bois près de ses jumelles.",
 ];
 const first = [
   {
@@ -29,17 +33,17 @@ const first = [
     title: "« Mes mains, oui. <em>Mon visage, non.</em> »",
     line: "Marc te montre le geste qui arrondit le dos de l’oiseau. Tu lui demandes si tu peux prendre une photo de ses mains.",
     deal: "Il accepte, à condition de choisir lui-même la photo avant qu’elle soit publiée.",
-    trace: "Tu as laissé Marc choisir ce qu’il montrait de son atelier.",
+    trace: "Marc a choisi de montrer ses mains, sans montrer son visage.",
     topic: "le choix de ce qu’on montre de son travail",
     img: 1,
   },
   {
-    say: "« Combien tu voudrais qu’il te reste ? »",
+    say: "« Combien voudrais-tu toucher ? »",
     title: "« Si je touche <em>75 €</em>, je veux bien. »",
     line: "Sur une feuille, vous essayez un calcul. Pour 85 € hors livraison, Orée garderait 10 € et Marc recevrait 75 €, avant ses propres frais.",
     deal: "Marc veut savoir ce que ces 10 € paieraient. Ça tombe bien, toi aussi.",
     trace:
-      "Tu as fait les comptes. Les 10 € suffiraient-ils pour tout ce travail ?",
+      "Tu as fait les comptes avec Marc. Reste à vérifier si les 10 € suffiront.",
     topic: "ce que la commission doit financer",
     img: 7,
   },
@@ -66,32 +70,68 @@ const letters = [
 ];
 const routes = [
   {
-    say: "Demander à Marc si Claire peut passer à l’atelier.",
-    title: "« Demain, <em>à dix-huit heures.</em> »",
-    line: "Marc accepte. Le lendemain, il quitte son travail un peu plus tôt. Quand Claire arrive, l’oiseau est déjà emballé.",
-    cost: "« Ça m’a fait plaisir de la rencontrer. Par contre, si je dois quitter le boulot à chaque vente… »",
-    result: "Claire a eu son cadeau à temps. Marc a dû réorganiser sa journée.",
-    when: "Le soir de l’anniversaire",
-    img: 3,
-    topic: "les retraits à l’atelier",
-    exercise:
-      "Marc a dû partir plus tôt. Comment proposer un retrait sans le rendre disponible à toute heure ?",
+    say: "Voir si Claire peut passer à l’atelier.",
+    title: "« À dix-huit heures, <em>si je pars plus tôt.</em> »",
+    line: "Marc aimerait rencontrer Claire. Mais finir plus tôt, ça veut dire rattraper une heure mardi. Claire peut aussi passer à dix-neuf heures.",
+    img: 9,
+    when: "Lundi soir · L’anniversaire",
+    variants: [
+      {
+        say: "Garder dix-huit heures pour avoir le temps de discuter.",
+        payoff:
+          "Marc a montré à Claire la chute de poirier dans laquelle il a taillé l’oiseau. Le soir, elle tend le paquet à son père.",
+        result:
+          "Claire a visité l’atelier. Marc doit rattraper une heure de travail.",
+        topic: "les visites à l’atelier",
+        exercise:
+          "Marc a envie de faire découvrir son travail. Comment pourrait-il accueillir Claire sans empiéter sur sa semaine ?",
+        name: "Organiser les visites.",
+      },
+      {
+        say: "Passer à dix-neuf heures, après sa journée.",
+        payoff:
+          "À dix-neuf heures, ils ont eu cinq minutes pour se dire bonjour. En ouvrant le paquet, le père de Claire découvre un copeau de poirier glissé sous l’oiseau.",
+        result: "Marc a gardé ses horaires. Il a eu cinq minutes avec Claire.",
+        topic: "les retraits à l’atelier",
+        exercise:
+          "Marc ne peut pas toujours se rendre disponible. Quelle règle proposerais-tu pour les prochains retraits ?",
+        name: "Imaginer le prochain retrait.",
+      },
+    ],
   },
   {
-    say: "Proposer à Claire une carte à offrir en attendant le colis.",
+    say: "Préparer une carte à offrir en attendant le colis.",
     title: "Le premier cadeau <em>tient dans une enveloppe.</em>",
-    line: "Avec l’accord de Marc, tu reprends une photo et les mots de Julien. Claire imprime la carte. Le lendemain, son père ouvre l’enveloppe.",
-    cost: "« Une photo d’oiseau ? Attends… il y en a un qui arrive pour de vrai ? »",
-    result: "Grâce à ta carte, Marc a pu garder son rythme d’envoi.",
+    line: "Avec l’accord de Marc, tu prépares une carte que Claire pourra imprimer. Elle aimerait donner un indice à son père. Lequel choisis-tu ?",
+    img: 10,
     when: "Jeudi · Le colis est arrivé",
-    img: 2,
-    topic: "les cadeaux qui arrivent après la fête",
-    exercise:
-      "Claire veut garder la surprise. Quelle phrase mettrais-tu sur sa carte pour faire patienter son père ?",
+    variants: [
+      {
+        say: "« Un oiseau arrive jeudi. Tu lui gardes une place ? »",
+        payoff:
+          "Dès lundi, son père a poussé ses jumelles pour lui faire une place. Ce matin, Claire lui apporte enfin la boîte.",
+        result: "Avec ta carte, l’attente est devenue une partie du cadeau.",
+        topic: "la carte à offrir",
+        exercise:
+          "Quel mot écrirais-tu pour annoncer un cadeau qui arrivera après la fête ?",
+        name: "Écrire une autre carte.",
+      },
+      {
+        say: "« Il a poussé sur un arbre avant d’avoir des ailes. »",
+        payoff:
+          "Depuis lundi, son père cherche la réponse à la devinette. En ouvrant la boîte, il rit. « Un poirier ! J’étais parti sur un nid. »",
+        result:
+          "Tu as imaginé une devinette. Marc a pu garder son jour d’envoi.",
+        topic: "les histoires qui accompagnent un cadeau",
+        exercise:
+          "Comment raconter l’origine d’une pièce sans demander à chaque artisan de devenir rédacteur ?",
+        name: "Imaginer le mot joint au colis.",
+      },
+    ],
   },
 ];
 let step = 0;
-const selected = [null, null, null, null],
+const selected = [null, null, null, null, null],
   drafts = new Map();
 const question = (items) =>
   '<div class="answers">' +
@@ -118,31 +158,32 @@ function show(n) {
   const a = first[selected[0]],
     b = letters[selected[1]],
     r = routes[selected[2]];
+  const turn = r?.variants[selected[3]];
   const jobs = [
     {
-      say: "Chercher une solution pour Marc.",
-      q: r?.exercise,
+      say: turn?.name,
+      q: turn?.exercise,
       opening:
         "J’aimerais qu’on réfléchisse ensemble à une solution pour " +
-        r?.topic +
+        turn?.topic +
         ".",
     },
     {
-      say: "Parler de mon quotidien de créateur.",
+      say: "Raconter ce que je vis en créant.",
       q: "À quel moment t’es-tu reconnu dans cette histoire ? Raconte une situation qui t’est arrivée.",
       opening:
         "Je crée aussi. L’histoire de Marc m’a rappelé une situation que j’ai vécue.",
     },
     {
       say: "Proposer un coup de main.",
-      q: "Sur quoi aimerais-tu travailler avec Jérémy ? Tu peux aussi proposer une toute autre piste.",
+      q: "Quel premier geste pourrais-tu faire avec Jérémy ? Une idée suffit.",
       opening:
         "J’aimerais aider à construire Orée. Ce qui m’a fait réfléchir, c’est " +
         a?.topic +
         ".",
     },
   ];
-  const job = jobs[selected[3]];
+  const job = jobs[selected[4]];
   let pic,
     heading,
     body,
@@ -155,7 +196,7 @@ function show(n) {
       role = "Dans l’atelier de Marc · 3 min";
       heading = "« Je commence <em>par quoi ?</em> »";
       body =
-        "<p>Tu es Camille. Ton ami Marc a offert dix oiseaux sculptés dans du bois de poirier. Il aimerait vendre celui qu’il vient de finir. Mais les photos, les factures, les colis…</p><p><strong>Qu’est-ce que tu lui dis ?</strong></p>" +
+        "<p>Tu es Camille. Ton ami Marc a déjà offert dix oiseaux en bois. Cette fois, il aimerait en vendre un. Il compte sur ses doigts. « Les photos, les factures, les colis… »</p><p><strong>Qu’est-ce que tu lui dis ?</strong></p>" +
         question(first);
       choice = 0;
       break;
@@ -167,25 +208,25 @@ function show(n) {
       body =
         "<p>" +
         a.line +
-        '</p><p>Tu lui parles d’Orée, une idée de place de marché où des artistes et des artisans pourraient partager une partie du travail autour des ventes.</p><p class="minor">' +
+        '</p><p>Tu lui parles d’Orée, un projet de place de marché pour l’art et l’artisanat. Marc garderait la main sur le prix et les photos. L’équipe l’aiderait à présenter sa pièce et suivrait le paiement et la commande.</p><p class="minor">' +
         a.deal +
         '</p><div class="pair">' +
         next("Imaginer sa première vente") +
-        detail("cost", "Le calcul des 85 €") +
+        detail("cost", "Où iraient les 85 € ?") +
         "</div>";
       break;
     case 2:
-      pic = 0;
+      pic = 8;
       role = "Julien · L’Écho";
-      heading = "Une place dans <em>la lettre du dimanche.</em>";
+      heading = "« Je leur raconte <em>quoi, moi ?</em> »";
       body =
-        "<p>Marc donne son accord. " +
+        "<p>Marc valide la présentation de l’oiseau. " +
         [
-          "Une seule pièce est à vendre.",
-          "Il choisit une photo de ses mains au travail.",
-          "Il fixe le prix à 85 €, hors livraison.",
+          "La fiche précise « Pièce unique, pas de commande. »",
+          "Il choisit la photo de ses mains. Son visage reste hors champ.",
+          "Il fixe son prix à 85 €, hors livraison.",
         ][selected[0]] +
-        " Julien veut faire découvrir l’oiseau aux lecteurs de sa lettre. Il te demande comment commencer.</p>" +
+        " Julien a choisi l’oiseau pour sa lettre du dimanche. Il te demande une première phrase.</p>" +
         question(letters) +
         '<p class="minor">Julien précise qu’il pourrait toucher une part de la commission d’Orée en cas de vente.</p>';
       choice = 1;
@@ -197,35 +238,35 @@ function show(n) {
       body =
         "<p>" +
         b.line +
-        '</p><p>Son père observe les oiseaux chaque matin. Claire décide d’acheter celui de Marc. <strong>Son anniversaire est demain.</strong> Le colis arriverait jeudi.</p><p class="minor">Claire habite à quarante minutes de l’atelier. Que lui proposes-tu ?</p>' +
+        '</p><p>Son père guette les oiseaux chaque matin. Claire lui achète celui de Marc. <strong>Il fête son anniversaire demain.</strong> Le colis arrivera jeudi.</p><p class="minor">Claire habite à quarante minutes de l’atelier. Que lui proposes-tu ?</p>' +
         question(routes);
       choice = 2;
       break;
     case 4:
       pic = r.img;
-      role = "Le choix de Claire";
+      role =
+        selected[2] === 0
+          ? "Lundi · Donner rendez-vous"
+          : "Lundi · Le mot de Claire";
       heading = r.title;
       dark = true;
-      body =
-        "<p>" +
-        r.line +
-        "</p><blockquote>" +
-        r.cost +
-        "</blockquote>" +
-        next("Retrouver le père de Claire");
+      body = "<p>" + r.line + "</p>" + question(r.variants);
+      choice = 3;
       break;
     case 5:
-      pic = 6;
+      pic = selected[1] === 1 ? 11 : 6;
       role = r.when;
       heading = "« Qui a fait <em>cet oiseau ?</em> »";
       body =
-        "<p>« Il s’appelle Marc », lui dit Claire. " +
+        "<p>" +
+        turn.payoff +
+        "</p><p>« Il s’appelle Marc », lui dit Claire. " +
         b.callback +
         '</p><p class="minor">Le soir, Marc t’envoie un message.</p><blockquote>« C’est la première fois que quelqu’un que je ne connais pas achète un truc que j’ai fait. »</blockquote>' +
-        next("Revenir sur tes choix");
+        next("Qui a rendu cette vente possible ?");
       break;
     case 6:
-      pic = 7;
+      pic = 1;
       dark = true;
       role = "Jérémy · Fondateur d’Orée";
       heading = "Marc a sculpté l’oiseau. <em>Et le reste ?</em>";
@@ -235,23 +276,23 @@ function show(n) {
         "</p><p>En lisant ta phrase sur " +
         b.subject +
         ", Claire a pensé à son père.</p><p>" +
-        r.result +
+        turn.result +
         "</p></div><p>J’ai imaginé Orée pour qu’on puisse partager ce travail. Et aujourd’hui, je porte le projet seul. Qu’est-ce qu’on pourrait faire ensemble ?</p>" +
         question(jobs);
-      choice = 3;
+      choice = 4;
       break;
     case 7:
-      pic = [r.img, 1, 7][selected[3]];
+      pic = [r.img, 4, 8][selected[4]];
       role = "À toi · Un premier échange avec Jérémy";
       heading = [
         "On essaie <em>ton idée ?</em>",
         "Et dans <em>ton atelier ?</em>",
         "Sur quoi <em>on se lance ?</em>",
-      ][selected[3]];
+      ][selected[4]];
       body =
         '<label for="draft">' +
         job.q +
-        '</label><textarea id="draft" rows="4" spellcheck="true" placeholder="Écris ici si tu veux…"></textarea><div class="pair"><button class="action" id="keep">Copier mon texte</button><a href="https://tally.so/r/q4eVx7" class="plain" target="_blank" rel="noopener noreferrer">Écrire à Jérémy</a></div><p class="minor" id="alert" role="status">Pour partager ton texte, copie-le puis colle-le dans « Ton message » sur le formulaire qui s’ouvre. Tu choisis de l’envoyer. Rien ne part d’ici.</p><div class="pair"><button class="plain" id="restart">Rejouer l’histoire</button><a class="plain" href="https://construire-oree.litique.net/projet/" target="_blank" rel="noopener noreferrer">Découvrir le projet</a></div>';
+        '</label><textarea id="draft" rows="4" spellcheck="true" placeholder="Écris ici si tu veux…"></textarea><div class="pair"><button class="action" id="keep">Copier et ouvrir le formulaire</button><a href="https://tally.so/r/q4eVx7" class="plain" target="_blank" rel="noopener noreferrer" id="contact">Formulaire seul</a></div><p class="minor" id="alert" role="status">Colle ton texte dans « Ton message » sur le formulaire d’Orée. Tu décides de l’envoyer ou non.</p><div class="pair"><button class="plain" id="restart">Rejouer l’histoire</button><a class="plain" href="https://construire-oree.litique.net/projet/" target="_blank" rel="noopener noreferrer">Découvrir le projet</a></div>';
       break;
   }
   document.body.classList.toggle("dark", dark);
@@ -271,7 +312,11 @@ function show(n) {
   $("#count").textContent = String(step + 1).padStart(2, "0") + " / 08";
   $("#track span").style.width = ((step + 1) / 8) * 100 + "%";
   $("#back").style.visibility = step ? "visible" : "hidden";
-  for (const item of work.querySelectorAll("[data-answer]"))
+  for (const item of work.querySelectorAll("[data-answer]")) {
+    item.setAttribute(
+      "aria-pressed",
+      String(selected[choice] === Number(item.dataset.answer)),
+    );
     item.onclick = () => {
       const answer = Number(item.dataset.answer);
       if (selected[choice] !== answer) {
@@ -280,6 +325,7 @@ function show(n) {
       }
       show(step + 1);
     };
+  }
   work
     .querySelectorAll("[data-next]")
     .forEach((x) => (x.onclick = () => show(step + 1)));
@@ -292,10 +338,11 @@ function show(n) {
     tx.oninput = () => {
       drafts.set(k(), tx.value);
       $("#alert").textContent =
-        "Brouillon dans cet onglet uniquement. Copie-le avant de fermer ou de recharger la page.";
+        "Ton texte reste ici. Une fois copié, colle-le dans « Ton message » sur le formulaire.";
     };
     $("#restart").onclick = () => {
       selected.fill(null);
+      drafts.clear();
       show(0);
     };
     $("#keep").onclick = async () => {
@@ -313,10 +360,17 @@ function show(n) {
           ok = document.execCommand("copy");
         } catch {}
       }
-      if (tx.isConnected)
-        $("#alert").textContent = ok
-          ? "Texte copié. Ouvre « Écrire à Jérémy » puis colle-le dans « Ton message ». Rien n’a été envoyé."
-          : "Sélectionne le texte pour le copier, puis colle-le dans le formulaire « Écrire à Jérémy ».";
+      if (!tx.isConnected) return;
+      if (ok) {
+        $("#alert").textContent =
+          "Texte copié. Colle-le dans « Ton message ». Si aucun onglet ne s’ouvre, utilise « Formulaire seul ».";
+        $("#contact").click();
+      } else {
+        tx.focus();
+        tx.select();
+        $("#alert").textContent =
+          "Copie le texte sélectionné, puis ouvre « Formulaire seul » pour le coller.";
+      }
     };
   }
   void work.offsetWidth;
@@ -330,8 +384,8 @@ function info(kind) {
     ? "Où vont les 85 € ?"
     : "Dans l’atelier de Marc";
   $("#details").innerHTML = calc
-    ? '<p>Imaginons une vente à <strong>85 €</strong> hors livraison. Marc recevrait <strong>75 €</strong> avant ses propres frais. Il garderait la main sur le prix et préparerait le colis.</p><p>Orée aurait <strong>10 €</strong> pour couvrir, entre autres, le paiement et le suivi de la commande. Comment financer aussi la préparation de la fiche, le travail de Camille et celui de Julien ?</p><p class="minor">C’est un exemple fictif. Aucun tarif n’est fixé.</p>'
-    : '<p>Tu incarnes Camille. Choisis tes mots, puis observe ce qu’ils changent pour Marc et Claire. Tu peux revenir en arrière et essayer une autre réponse.</p><p>Orée est un projet de place de marché pour l’art et l’artisanat, avec l’ambition de devenir une coopérative. La boutique reste à construire.</p><p>Les personnages, la vente et les prix sont fictifs. Illustrations générées par IA. Ambiance sonore originale. <a href="https://construire-oree.litique.net/atelier-941a77bc79e23cb568/licences.txt" target="_blank" rel="noopener noreferrer">Licences des polices</a>.</p><p class="minor">Tes choix et tes brouillons restent en mémoire dans cet onglet. Ils disparaissent quand tu le recharges ou le fermes. Le lien de contact ouvre le formulaire externe d’Orée sans y transférer de texte.</p><p><a href="https://construire-oree.litique.net/projet/" target="_blank" rel="noopener noreferrer">Lire le projet</a></p>';
+    ? '<p><strong>Un oiseau en poirier · Pièce unique</strong></p><dl class="ticket"><dt>Prix hors livraison</dt><dd>85 €</dd><dt>Commission envisagée</dt><dd>− 10 €</dd><dt>Reversé à Marc</dt><dd>75 €</dd></dl><p>Marc doit encore couvrir ses propres frais et son temps de travail.</p><p>Orée aurait <strong>10 €</strong> pour couvrir, entre autres, le paiement et le suivi de la commande. Comment financer aussi la préparation de la fiche, le travail de Camille et celui de Julien ?</p><p class="minor">C’est un exemple fictif. Aucun tarif n’est fixé.</p>'
+    : '<p>Tu incarnes Camille. Choisis tes mots, puis observe ce qu’ils changent pour Marc et Claire. Tu peux revenir en arrière et essayer une autre réponse.</p><p>Orée est un projet de place de marché pour l’art et l’artisanat, avec l’ambition de devenir une coopérative. La boutique reste à construire.</p><p>Les personnages, la vente et les prix sont fictifs. Illustrations générées par IA. Ambiance sonore originale. <a href="https://construire-oree.litique.net/atelier-941a77bc79e23cb568/licences.txt" target="_blank" rel="noopener noreferrer">Licences des polices</a>.</p><p class="minor">Tes choix et tes brouillons restent en mémoire dans cet onglet. Ils disparaissent quand tu recommences le récit, recharges cet onglet ou le fermes. Le lien de contact ouvre le formulaire externe d’Orée sans y transférer de texte.</p><p><a href="https://construire-oree.litique.net/projet/" target="_blank" rel="noopener noreferrer">Lire le projet</a></p>';
   dialog.showModal();
   dialog.scrollTop = 0;
 }

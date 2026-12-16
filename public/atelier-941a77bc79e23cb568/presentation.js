@@ -4,13 +4,13 @@ const $ = (s) => document.querySelector(s),
   panels = all(".frame"),
   modal = $("#modal");
 let page = 0,
-  job = 1;
+  job = 0;
 const two = (n) => String(n).padStart(2, "0");
 
 const prompts = {
   cam: [
-    "<strong>Marc</strong> · « On me le dit souvent… J’aimerais bien. Mais demain, je commence par quoi ? »",
-    "<strong>Marc</strong> · « Oui, je veux bien en parler. Attends un peu avant de montrer mes photos, d’accord ? » Camille lui laisse la main.",
+    "<strong>Marc</strong> · « D’accord pour une photo. Tu me la montres avant de la publier ? »",
+    "<strong>Marc</strong> · « Si ça plaît et qu’on m’en commande dix, je fais comment ? Je tiens à mes dimanches. »",
   ],
   buyer: [
     "<strong>Oui.</strong> Marc vend cet original, sculpté à la main dans du poirier. Il mesure 11 cm du bec à la queue. Les photos montrent la pièce que Claire recevrait.",
@@ -18,9 +18,10 @@ const prompts = {
     "<strong>Claire pourrait écrire à Orée.</strong> Une personne suivrait son dossier avec Marc. Pour cette pièce unique, impossible de promettre un remplacement à l’identique.",
   ],
   hold: [
-    "<strong>Claire peut prendre son temps.</strong> Mais si elle quitte le site, combien de temps une autre personne doit-elle attendre avant de pouvoir acheter l’oiseau ?",
-    "<strong>Claire a quelques minutes pour payer.</strong> Si le paiement reste en attente à la fin du délai, quand peut-on vraiment libérer la pièce ?",
-    "<strong>Les deux paiements pourraient aboutir.</strong> Comment éviter un second débit et expliquer immédiatement à l’autre personne que l’oiseau est déjà vendu ?",
+    "<strong>Marc tient à son anonymat.</strong> Comment Camille peut-elle lui laisser le dernier mot sur sa présentation ?",
+    "<strong>Claire est en train de payer.</strong> Une autre personne veut acheter le même oiseau. Quand faut-il le réserver ?",
+    "<strong>Marc espère recevoir 75 €.</strong> Les 10 € qui restent peuvent-ils couvrir le paiement et l’accompagnement ?",
+    "<strong>Le bec est cassé.</strong> Le cadeau est unique et l’anniversaire est demain. Que dire à Claire tout de suite ?",
   ],
 };
 const jobs = [
@@ -71,6 +72,12 @@ function renderJob(n) {
     "</p></div>";
 }
 function pick(id, n) {
+  if (id === "cam")
+    $("#consequence").textContent =
+      n === 0
+        ? "Camille lui montre trois photos. Marc en retient une."
+        : "Camille propose d’indiquer « Pièce unique, sans commande possible ».";
+  if (id === "hold") renderJob(n);
   const section = $("#" + id);
   section
     .querySelectorAll("[data-pick]")
@@ -78,7 +85,7 @@ function pick(id, n) {
   section.querySelector(".reply").innerHTML = prompts[id][n];
   if (id === "cam" && page === 2)
     $("#nextText").textContent =
-      n === 0 ? "Imaginer son accord" : "Découvrir son choix";
+      n === 0 ? "Choisir une photo" : "Découvrir son choix";
 }
 function move(i) {
   page = Math.max(0, Math.min(panels.length - 1, i));
@@ -97,7 +104,7 @@ function move(i) {
   $("#counter").textContent = two(page + 1) + " / " + two(panels.length);
   $("#nextText").textContent =
     page === 2 && $('#cam [data-pick="0"][aria-pressed=true]')
-      ? "Imaginer son accord"
+      ? "Choisir une photo"
       : s.dataset.next;
   $("#bar").style.width = ((page + 1) * 100) / panels.length + "%";
   window.scrollTo(0, 0);
@@ -161,7 +168,50 @@ const exercises = [
     "Bonjour Claire, ",
   ],
 ];
-const roughs = exercises.map((e) => e[2]);
+const roughs = exercises.map((e) => e[2]),
+  followups = exercises.map(() => "");
+function memo() {
+  const lines = [
+    "ORÉE   /   Atelier de Marc",
+    "Fiction de travail · Hypothèses à vérifier",
+    "",
+  ];
+  for (const [i, t] of exercises.entries()) {
+    const response = roughs[i].trim();
+    if (
+      i !== job &&
+      !followups[i].trim() &&
+      (!response || response === t[2].trim())
+    )
+      continue;
+    lines.push(
+      jobs[i][1],
+      t[0],
+      t[1],
+      "",
+      response && response !== t[2].trim() ? response : "Proposition à écrire.",
+      "Prochaine étape — " + (followups[i].trim() || "À décider."),
+      "",
+    );
+  }
+  lines.push(
+    "Rejouer en solo",
+    "https://construire-oree.litique.net/atelier-941a77bc79e23cb568/",
+  );
+  const url = URL.createObjectURL(
+      new Blob(["\uFEFF", lines.join("\n")], {
+        type: "text/plain;charset=utf-8",
+      }),
+    ),
+    link = document.createElement("a");
+  link.href = url;
+  link.download = "Oree-notre-atelier.txt";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 function workshop() {
   const i = job,
     t = exercises[i];
@@ -171,8 +221,13 @@ function workshop() {
       t[0] +
       "</p><p>" +
       t[1] +
-      '</p><textarea id="rough" aria-label="Notre première proposition"></textarea><button class="forward" id="keep">Copier notre essai</button><span id="copied" role="status"></span><p class="aside">Vos mots restent dans cet onglet tant que la présentation est ouverte. Copiez-les avant de fermer ou de recharger la page. Aucun envoi.</p>',
+      '</p><textarea id="rough" aria-label="Notre première proposition"></textarea><label class="followlabel" for="followup">Quelle suite donner à notre essai ?</label><input id="followup" placeholder="Une action, une personne, une date…" maxlength="300"><div class="downloadrow"><button id="save" class="forward">Télécharger nos essais</button><button class="linkbtn" id="keep">Copier cet essai</button></div><span id="copied" role="status"></span><p class="aside">Le fichier texte réunit vos essais et les prochaines étapes. Fermer ou recharger cet onglet efface les brouillons. Aucun envoi.</p>',
   );
+  $("#save").onclick = memo;
+  $("#followup").value = followups[i];
+  $("#followup").oninput = (e) => {
+    followups[i] = e.target.value;
+  };
   const f = $("#rough");
   f.value = roughs[i];
   f.oninput = () => {
@@ -200,7 +255,7 @@ $("#tryit").onclick = workshop;
 function draft() {
   popup(
     "Un début de conversation",
-    '<p>Tu peux le dire directement à Jérémy ou l’adapter ici.</p><textarea id="draft" aria-label="Message à adapter"></textarea><button class="forward" id="copyit">Copier le texte</button><span id="notice" role="status"></span><p class="aside">Rien n’est envoyé ni enregistré. Le texte adapté disparaît à la fermeture de cette fenêtre.</p>',
+    '<p>Tu peux le dire directement à Jérémy ou l’adapter ici.</p><textarea id="draft" aria-label="Message à adapter"></textarea><button class="forward" id="copyit">Copier le texte</button> <a class="plainform" href="https://tally.so/r/q4eVx7" target="_blank" rel="noopener noreferrer">Ouvrir le formulaire</a><span id="notice" role="status"></span><p class="aside">Colle le texte dans « Ton message » si tu souhaites l’envoyer. Fermer cette fenêtre efface ce brouillon.</p>',
   );
   $("#draft").value =
     "Salut Jérémy, " + jobs[job][4] + " Est-ce qu’on se prend une demi-heure ?";
@@ -236,7 +291,7 @@ async function makeFull() {
 function about() {
   popup(
     "À propos de cette histoire",
-    '<p>Orée est un projet de place de marché pour l’art et l’artisanat d’art. Le journal de construction est public. Il n’existe encore ni boutique ouverte, ni ventes via Orée.</p><p>Marc, Camille, Julien et Claire sont des personnages de conception. Les scènes, les dialogues et les prix sont fictifs. Les illustrations ont été générées par IA pour ce récit.</p><p>Les choix et les brouillons restent dans cet onglet. Ils disparaissent quand tu le fermes ou le recharges. Aucun message n’est envoyé.</p><div class="aside">Documents publics à consulter en ligne<br><a href="https://construire-oree.litique.net/projet/" target="_blank" rel="noopener noreferrer">Le projet</a> · <a href="https://construire-oree.litique.net/ecosysteme/" target="_blank" rel="noopener noreferrer">Les quatre portraits</a> · <a href="https://construire-oree.litique.net/fondations/" target="_blank" rel="noopener noreferrer">Les fondations</a> · <a href="https://construire-oree.litique.net/avancement/" target="_blank" rel="noopener noreferrer">L’avancement</a><p>Le Sceau et l’identité visuelle appartiennent à Orée. Fraunces, Hanken Grotesk et JetBrains Mono sont intégrées sous <a href="../licences.txt" target="_blank" rel="noopener noreferrer">licence SIL OFL 1.1</a>.</p></div>',
+    '<p>Orée est un projet de place de marché pour l’art et l’artisanat d’art. Le journal de construction est public. Il n’existe encore ni boutique ouverte, ni ventes via Orée.</p><p>Marc, Camille, Julien et Claire sont des personnages de conception. Les scènes, les dialogues et les prix sont fictifs. Les illustrations ont été générées par IA pour ce récit.</p><p>Les choix et les textes restent dans cet onglet. Le groupe peut télécharger ses essais avant de partir.</p><div class="aside">Documents publics à consulter en ligne<br><a href="https://construire-oree.litique.net/projet/" target="_blank" rel="noopener noreferrer">Le projet</a> · <a href="https://construire-oree.litique.net/ecosysteme/" target="_blank" rel="noopener noreferrer">Les quatre portraits</a> · <a href="https://construire-oree.litique.net/fondations/" target="_blank" rel="noopener noreferrer">Les fondations</a> · <a href="https://construire-oree.litique.net/avancement/" target="_blank" rel="noopener noreferrer">L’avancement</a><p>Le Sceau et l’identité visuelle appartiennent à Orée. Fraunces, Hanken Grotesk et JetBrains Mono sont intégrées sous <a href="../licences.txt" target="_blank" rel="noopener noreferrer">licence SIL OFL 1.1</a>.</p></div>',
   );
 }
 Object.keys(prompts).forEach((id) =>
@@ -245,7 +300,7 @@ Object.keys(prompts).forEach((id) =>
 all("[data-role]").forEach(
   (b) => (b.onclick = () => renderJob(+b.dataset.role)),
 );
-renderJob(1);
+renderJob(0);
 $("#home").onclick = () => move(0);
 $("#prev").onclick = () => move(page - 1);
 $("#next").onclick = advance;
@@ -298,8 +353,8 @@ document.addEventListener("keydown", (e) => {
     move(9);
   } else if (k === "f") makeFull();
   else if (k === "s") contents();
-  else if ("abc".includes(k) && k.length === 1) {
-    const b = panels[page].querySelectorAll("[data-pick]")["abc".indexOf(k)];
+  else if ("abcd".includes(k) && k.length === 1) {
+    const b = panels[page].querySelectorAll("[data-pick]")["abcd".indexOf(k)];
     if (b) b.click();
   } else if (page === 8 && /^[1-4]$/.test(k)) renderJob(Number(k) - 1);
 });
@@ -321,15 +376,16 @@ panels.forEach((s, i) => {
       : "Orée  /  Projet en conception";
   s.append(foot);
 });
-let prior;
+let prior, printJob;
 window.addEventListener("beforeprint", () => {
+  printJob = job;
   prior = [...Object.keys(prompts)].map((key) => [
     $("#" + key + " .reply").innerHTML,
     all("#" + key + " button").map((t) => t.getAttribute("aria-pressed")),
   ]);
   pick("cam", 1);
   pick("buyer", 0);
-  pick("hold", 1);
+  pick("hold", printJob);
   $("#brief .printaddition").textContent =
     exercises[job][0] + " " + exercises[job][1];
   panels.forEach((s) => s.removeAttribute("aria-hidden"));
@@ -342,6 +398,14 @@ window.addEventListener("afterprint", () => {
         t.setAttribute("aria-pressed", prior[i][1][j] || "false"),
       );
     });
+  if (prior) {
+    $("#consequence").textContent =
+      prior[0][1][0] === "true"
+        ? "Camille lui montre trois photos. Marc en retient une."
+        : prior[0][1][1] === "true"
+          ? "Camille propose d’indiquer « Pièce unique, sans commande possible »."
+          : "Camille présente Marc à l’équipe d’Orée.";
+  }
   move(page);
 });
 move(0);

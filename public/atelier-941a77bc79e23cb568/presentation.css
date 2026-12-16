@@ -1,18 +1,18 @@
 @font-face {
   font-family: Fraunces;
-  src: url(./fraunces.woff2) format("woff2");
+  src: url(fraunces.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Hanken;
-  src: url(./hanken-grotesk.woff2) format("woff2");
+  src: url(hanken-grotesk.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: JB;
-  src: url(./jetbrains-mono.woff2) format("woff2");
+  src: url(jetbrains-mono.woff2) format("woff2");
   font-weight: 100 800;
   font-display: swap;
 }
@@ -296,13 +296,13 @@ main {
   width: max(100cqw, 100cqh);
   height: max(100cqw, 100cqh);
   transform: translate(-50%, -50%);
-  background-image: url("./atelier.webp");
+  background-image: url("atelier.webp");
   background-position: var(--offset, 0 0);
   background-size: 201.2% 201.2%;
   background-repeat: no-repeat;
 }
 .art.sheet2:before {
-  background-image: url("./poirier.webp");
+  background-image: url("poirier.webp");
 }
 .ur {
   --offset: 100% 0;
@@ -1095,5 +1095,111 @@ button svg {
   }
   #brief .job h3 {
     margin: 0.4em 0 0.55em;
+  }
+}
+.art.sheet3:before {
+  background-image: url("rencontres.webp");
+}
+.invite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1em;
+}
+.invite img {
+  display: block;
+  width: min(34vw, 44vh);
+  height: auto;
+  margin: 0 auto 1em;
+}
+.invite a {
+  font-weight: 700;
+  text-decoration: none;
+}
+.invite a span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.invite p {
+  max-width: 35ch;
+}
+.downloadrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9em;
+  align-items: center;
+}
+.followlabel {
+  display: block;
+  font-weight: 600;
+}
+#followup {
+  width: 100%;
+  padding: 0.8em;
+  border: 1px solid var(--line);
+  margin: 0.36em 0 1em;
+  font: inherit;
+  background: var(--linen);
+  color: var(--pine);
+}
+#rough {
+  min-height: 5.25em;
+}
+#incident .options button {
+  padding: 0.69em 0.1em;
+  font-size: 0.92em;
+}
+.plainform {
+  display: inline-block;
+  margin: 0.55em 0.24em;
+}
+#brief .tryit {
+  gap: 0.65em;
+}
+@media screen and (max-width: 900px), screen and (max-aspect-ratio: 1/1) {
+  .invite {
+    padding: 1em 0;
+  }
+  .invite img {
+    width: min(52vw, 280px);
+  }
+  .links a {
+    font-size: 13px;
+  }
+}
+@media print {
+  .invite img {
+    width: 300px;
+  }
+  #incident .options button[aria-pressed="true"]:after {
+    content: "";
+  }
+  #incident .options button[aria-pressed="true"] {
+    color: var(--accent);
+  }
+  #incident .options button {
+    padding: 0.52em 0;
+  }
+  .invite p {
+    font-size: 19px;
+  }
+}
+@media screen and (max-width: 540px) {
+  .links {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .links .screen {
+    display: none;
+  }
+}
+@media screen and (max-width: 355px) {
+  .links {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .brand {
+    font-size: 19px;
   }
 }
