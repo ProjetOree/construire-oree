@@ -33,3 +33,9 @@ Cette recette ne prouve ni le rendu responsive, ni l’ordre de focus, ni le zoo
 `verify-editorial.mjs` est un contrôle historique de conservation de Mission 031. Il dépend de son SHA source, de `archives-conception-v1.json` et `ancres-historiques.json` dans le Vault031. Il écrit ses preuves par défaut dans ce dossier historique. Il ne faut donc pas l’utiliser comme recette courante ni le lancer sans requalifier sa portée et sa destination de sortie. Il est conservé sans modification, avec son rôle de preuve de migration. Les composants documentaires dormants et les sources de provenance restent conservés.
 
 Pour une vérification de formatage ou lint, passer explicitement les fichiers autorisés. Ne pas lancer `npm run format`, `npm run format:check` ou `npm run lint` à la racine tant que leur portée générale n’a pas été adaptée à l’exclusion.
+
+## Politique de sécurité du contenu
+
+`public/_headers` déclare une CSP en observation (`Content-Security-Policy-Report-Only`). Elle ne bloque pas les ressources et n’envoie pas les rapports à un service externe. Vérifier la console dans l’aperçu Cloudflare sur l’accueil, une page avec ancien lien d’ancre, le récit et l’atelier de groupe. Tester la navigation, le son et les formulaires avant de passer à l’application de la politique. Le lien Tally ouvre une autre page : il ne s’agit pas d’un formulaire intégré au site.
+
+La règle `script-src` autorise les scripts du site et le hash du module d’alias qu’Astro intègre dans certaines pages. Si ce module ou la compilation change, recalculer le SHA-256 du texte exact de chaque script intégré dans le HTML généré, puis vérifier la console. Garder les attributs de style valides pour les interactions existantes ; ne pas autoriser les scripts en ligne en bloc.
